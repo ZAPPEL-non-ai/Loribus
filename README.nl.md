@@ -5,6 +5,8 @@ Een ESP32-S3-print die op de serviceconnector van de Loria komt, met een eigen w
 
 🇬🇧 [English version](README.md)
 
+**⬇ Firmware downloaden:** [`firmware/bin/`](firmware/bin/) of [Releases](../../releases) · [Aan de slag](#aan-de-slag)
+
 ![Overzicht](docs/images/overview-dark.png)
 
 > **Niet gelieerd aan Atlantic.** Dit is een hobbyproject. Het leest de regelaar van je warmtepomp uit en schrijft, als je dat toestaat, instellingen in de EEPROM van de regelaar. Gebruik op eigen risico; zie [Veiligheid](#veiligheid).
@@ -71,7 +73,7 @@ Getest op een Loria Duo 6004 (R410A, 2020, hydraulische module 023010, firmware 
 ## Aan de slag
 
 ### 1. Flashen (eerste keer, geen installatie nodig)
-1. Download `loribus_<versie>_volledig.bin` bij [Releases](../../releases).
+1. Download `loribus_<versie>_volledig.bin` uit [`firmware/bin/`](firmware/bin/) of bij [Releases](../../releases).
 2. Sluit Loribus met USB-C aan en open <https://adafruit.github.io/Adafruit_WebSerial_ESPTool/> in Chrome of Edge.
 3. Baudrate 921600 → **Connect** → kies de USB JTAG/serial-poort. Lukt het niet: houd BOOT ingedrukt, druk kort RST, laat BOOT los.
 4. Adres **0x0**, kies het bestand, **Program**, druk daarna één keer op RST.
@@ -84,7 +86,7 @@ Latere updates: **Systeem → Firmware bijwerken** met `loribus_<versie>_update.
 3. Opslaan. Loribus herstart en is bereikbaar op <http://loribus.local> (of het IP-adres).
 
 ### 3. Zelf bouwen
-VS Code + PlatformIO, open de map `firmware/`, **Upload** (USB) of **Build** en upload `.pio/build/loribus/firmware.bin` via de webpagina. `tools/embed_web.py` zet de map `web/` automatisch in de firmware.
+Zie [firmware/README.md](firmware/README.md). Kort: VS Code + PlatformIO, open de map `firmware/`, **Upload** (USB) of **Build** en upload `.pio/build/loribus/firmware.bin` via de webpagina. `tools/embed_web.py` zet de map `web/` automatisch in de firmware.
 
 ## MQTT en API
 

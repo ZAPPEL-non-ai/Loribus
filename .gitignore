@@ -3,3 +3,6 @@
 firmware/src/web_assets.h
 firmware/src/storingen_gen.h
 *.bin
+
+# Released firmware images are kept in firmware/bin
+!firmware/bin/*.bin
