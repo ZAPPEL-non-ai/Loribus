@@ -15,11 +15,34 @@ Hardware license: [CERN-OHL-S-2.0](LICENSE).
 
 ![3D-printed case, closed and exploded](../docs/images/case.png)
 
+![Board fitted in the case](../docs/images/case-pcb.png)
+
 ### Printing the case
 
-- Print the lid upside down (flat top face on the bed); the bottom prints as-is.
-- Both parts are single closed bodies.
-- The bottom has two keyhole slots for wall mounting.
+| Part | Orientation | Supports |
+|---|---|---|
+| `Loribus_case_bottom_V24c.stl` | As-is: floor on the bed, opening up | None; the USB-C and Molex openings in the walls bridge fine |
+| `Loribus_case_lid_V24c.stl` | Upside down: flat top face (with the LORIBUS text) on the bed, pegs and snap hooks pointing up | None |
+
+Suggested slicer settings (any FDM printer, 0.4 mm nozzle):
+
+- Layer height 0.2 mm (0.16 mm for crisper lid text)
+- 3 walls / perimeters, 4 top and bottom layers, 15–20 % infill
+- Material: PLA is fine indoors; PETG if the case sits in a warm spot, e.g. close to the hydraulic module
+- A brim is usually not needed; use one if your printer tends to lift corners
+- Two colours work well: change filament for the last layers of the lid to make the text stand out, or print the lid and bottom in different colours
+
+Both parts are single closed bodies (checked: watertight, no loose shells). The case was designed in the same coordinates as the PCB, so you don't need to move anything in your slicer except putting the lid upside down.
+
+### Assembly
+
+1. Check that the snap hooks on the lid are clean; remove any stringing.
+2. Lay the board on the four standoffs in the bottom, with the USB-C and Molex connectors towards the openings in the long wall.
+3. Press the lid on until the hooks click. The pegs of the lid hold the board down on the standoffs, so no screws are needed.
+4. RST and BOOT can be reached through the two small holes in the lid (use a paperclip); the three windows show the LEDs.
+5. To mount on a wall: two screws through the keyhole slots in the bottom (before putting the board in), then hang the case on them.
+
+To open: carefully lever the lid at a snap hook with a flat screwdriver.
 
 ## Main parts
 

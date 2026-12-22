@@ -43,6 +43,10 @@ Een ESP32-S3-print die op de serviceconnector van de Loria komt, met een eigen w
 - Nederlands en Engels, licht en donker thema, te installeren als web-app
 - Updates via de webpagina met automatisch terugvallen bij problemen
 
+## Nog niet ondersteund
+
+- **Koelen.** De Loria Duo kan ook koelen, maar Loribus is alleen ontworpen en getest voor verwarming en tapwater. Voor koelen is nog niets uitgewerkt: geen koelstand of koelsetpoints bij Bediening, geen koelenergie in de trends, SCOP of dagtotalen, en de meldingen en afwijkingsdetectie gaan uit van verwarmen. In koelbedrijf kunnen waarden onder "verwarming" verschijnen of ontbreken. Ideeën, registervondsten en pull requests zijn welkom.
+
 ## Schermafbeeldingen
 
 Zie de [Engelse README](README.md#screenshots). Alle schermen zijn ook in het Nederlands beschikbaar.
@@ -54,6 +58,10 @@ Loribus draait op een kleine eigen print: ESP32-S3-WROOM-1-N16R8 (16 MB flash, 8
 ![Loribus V1.0 print](docs/images/pcb.jpg)
 
 ![3D-geprinte behuizing, dicht en uit elkaar](docs/images/case.png)
+
+![Print in de behuizing](docs/images/case-pcb.png)
+
+Printen en monteren (Engels): [hardware/README.md → Printing the case](hardware/README.md#printing-the-case).
 
 De Gerbers van de print en de STL-bestanden van de 3D-geprinte behuizing staan in [`hardware/`](hardware/); kant-en-klare zips hangen bij elke [release](../../releases).
 

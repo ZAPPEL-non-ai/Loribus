@@ -43,6 +43,10 @@ An ESP32-S3 board that plugs into the Loria's service connector, with a built-in
 - Dutch and English user interface, light and dark theme, installable as a web app
 - OTA updates through the web page with automatic rollback
 
+## Not supported yet
+
+- **Cooling.** The Loria Duo can also cool, but Loribus has been designed and tested for heating and hot water only. Nothing has been worked out for cooling yet: no cooling mode or setpoints in Controls, no cooling energy in the trends, SCOP or daily totals, and the alerts and anomaly detection assume heating. In cooling mode, values may be shown under "heating" or be missing. Ideas, register findings and pull requests are welcome.
+
 ## Screenshots
 
 | | |
@@ -65,6 +69,10 @@ Loribus runs on a small custom board: ESP32-S3-WROOM-1-N16R8 (16 MB flash, 8 MB 
 ![Loribus V1.0 board](docs/images/pcb.jpg)
 
 ![3D-printed case, closed and exploded](docs/images/case.png)
+
+![Board fitted in the case](docs/images/case-pcb.png)
+
+Printing and assembly: [hardware/README.md → Printing the case](hardware/README.md#printing-the-case).
 
 Gerbers for the PCB and STL files for the 3D-printed case are in [`hardware/`](hardware/); ready-made zips are attached to each [release](../../releases).
 
