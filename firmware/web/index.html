@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loribus</title>
+<meta name="theme-color" content="#0c7c74">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Loribus">
+<link rel="stylesheet" href="style.css">
+<script>try { const t = localStorage.getItem('loribus_theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (_) {}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c7c74'/%3E%3Cpath d='M11 4.5c-1 1.2-1 2.3 0 3.5M16 3.8c-1.1 1.4-1.1 2.8 0 4.2M21 4.5c-1 1.2-1 2.3 0 3.5' fill='none' stroke='%23ffa264' stroke-width='1.6' stroke-linecap='round'/%3E%3Crect x='5' y='11' width='22' height='15' rx='2.5' fill='%23fff'/%3E%3Ccircle cx='12.5' cy='18.5' r='5' fill='%230c7c74'/%3E%3Cpath d='M12.5 14.6v7.8M8.6 18.5h7.8' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M20 15h4M20 18.5h4M20 22h4' stroke='%230c7c74' stroke-width='1.4' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true" class="logo"><rect width="32" height="32" rx="7" fill="#0c7c74"/><path d="M11 4.5c-1 1.2-1 2.3 0 3.5M16 3.8c-1.1 1.4-1.1 2.8 0 4.2M21 4.5c-1 1.2-1 2.3 0 3.5" fill="none" stroke="#ffa264" stroke-width="1.6" stroke-linecap="round"/><rect x="5" y="11" width="22" height="15" rx="2.5" fill="#fff"/><circle cx="12.5" cy="18.5" r="5" fill="#0c7c74"/><path d="M12.5 14.6v7.8M8.6 18.5h7.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M20 15h4M20 18.5h4M20 22h4" stroke="#0c7c74" stroke-width="1.4" stroke-linecap="round" opacity=".6"/></svg>
+    <div><b id="devname">Loribus</b><span id="devsub">Loria Duo · RS485</span></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="topctl">
+    <div class="seg lang" id="themeSeg" role="group" aria-label="Weergave">
+      <button data-theme="light" title="Licht (nogmaals klikken = volg apparaat)" aria-label="Licht"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button><button data-theme="dark" title="Donker (nogmaals klikken = volg apparaat)" aria-label="Donker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="tabs" id="tabs">
+  <a href="#overzicht">Overzicht</a>
+  <a href="#schema">Schema</a>
+  <a href="#bediening">Bediening</a>
+  <a href="#trends">Trends</a>
+  <a href="#slim">Slim stoken</a>
+  <a href="#registers">Registers</a>
+  <a href="#instellingen">Instellingen</a>
+  <a href="#systeem">Systeem</a>
+</nav>
+<div class="banner" id="banner" hidden></div>
+
+<main>
+<!-- ============================================================ OVERZICHT -->
+<section id="v-overzicht" class="view">
+  <div class="phase" id="phase">
+    <div class="phase-txt">
+      <div><span class="lbl">Bedrijfsfase</span><strong id="faseTxt">–</strong></div>
+      <div class="flags" id="flags"></div>
+    </div>
+    <!-- schema: buitenunit, driewegklep, verwarming en boiler; JS zet de klassen op #hp -->
+    <svg class="hp" id="hp" viewBox="0 0 460 170" role="img" aria-label="Schema warmtepomp">
+      <g class="unit">
+        <rect x="14" y="122" width="20" height="8" rx="2" class="feet"/><rect x="94" y="122" width="20" height="8" rx="2" class="feet"/>
+        <rect x="6" y="30" width="116" height="94" rx="6" class="box"/>
+        <path d="M96 30V124" class="seam"/>
+        <g class="louv"><path d="M101 44H117"/><path d="M101 52H117"/><path d="M101 60H117"/><path d="M101 68H117"/><path d="M101 76H117"/><path d="M101 84H117"/><path d="M101 92H117"/><path d="M101 100H117"/><path d="M101 108H117"/></g>
+        <circle cx="52" cy="78" r="38" class="hole"/>
+        <g class="fan"><g transform="translate(52 78)"><path d="M0 0C5-4 15-11 27-11C33-6 31 3 22 8C14 11 6 7 0 0Z" transform="rotate(0)"/><path d="M0 0C5-4 15-11 27-11C33-6 31 3 22 8C14 11 6 7 0 0Z" transform="rotate(72)"/><path d="M0 0C5-4 15-11 27-11C33-6 31 3 22 8C14 11 6 7 0 0Z" transform="rotate(144)"/><path d="M0 0C5-4 15-11 27-11C33-6 31 3 22 8C14 11 6 7 0 0Z" transform="rotate(216)"/><path d="M0 0C5-4 15-11 27-11C33-6 31 3 22 8C14 11 6 7 0 0Z" transform="rotate(288)"/><circle r="6" class="hub"/></g></g>
+        <g class="grid"><circle cx="52" cy="78" r="14"/><circle cx="52" cy="78" r="26"/><circle cx="52" cy="78" r="38"/><path d="M14 78H90M52 40V116"/></g>
+        <text x="52" y="86" class="frost" text-anchor="middle">❄</text>
+        <text x="64" y="150" text-anchor="middle" class="lab">Buiten</text>
+        <text x="64" y="165" text-anchor="middle" class="val" id="hpOut">–</text>
+      </g>
+      <!-- leidingen; pad loopt in de stroomrichting -->
+      <path class="pipe sup trunk" d="M120 64H205"/>
+      <path class="pipe ret trunk" d="M218 96H120"/>
+      <path class="pipe sup cv" d="M205 64V28H292"/>
+      <path class="pipe ret cv" d="M292 50H218V96"/>
+      <path class="pipe sup dhw" d="M205 64V146H292"/>
+      <path class="pipe ret dhw" d="M292 124H218V96"/>
+      <g class="heater" id="hpHeater"><title>Elektrische bijverwarming</title><rect x="140" y="54" width="34" height="20" rx="4"/><path d="M144 64l4-6 4 12 4-12 4 12 4-12 4 6"/></g>
+      <circle cx="218" cy="96" r="6" class="valve"/>   <!-- driewegklep: waarschijnlijk in de retour (1.18.9) -->
+      <text x="157" y="46" text-anchor="middle" class="val" id="hpSup">–</text>
+      <text x="160" y="112" text-anchor="middle" class="val" id="hpRet">–</text>
+      <g class="rad">
+        <rect x="296" y="16" width="70" height="46" rx="5" class="box"/>
+        <path d="M309 22v34M322 22v34M335 22v34M348 22v34" class="finl"/>
+        <text x="374" y="35" class="lab">Verwarming</text>
+        <text x="374" y="51" class="val" id="hpCv">–</text>
+      </g>
+      <g class="tank">
+        <rect x="296" y="98" width="46" height="66" rx="10" class="box"/>
+        <rect x="300" y="102" width="38" height="58" rx="7" class="fill" id="hpFill"/>
+        <text x="350" y="125" class="lab">Tapwater</text>
+        <text x="350" y="141" class="val" id="hpDhw">–</text>
+        <g class="tankel"><title>Element vat 1,6 kW</title><path d="M305 151l4-5 4 10 4-10 4 10 4-10 4 10 4-5"/></g>
+      </g>
+    </svg>
+  </div>
+  <div class="panel alerts" id="alertBox" hidden>
+    <h2>Meldingen</h2>
+    <ul id="alertList"></ul>
+  </div>
+  <div class="progstrip" id="progStrip">
+    <div class="pi"><span class="lbl">Programma verwarming</span><b id="psCvMode">–</b><small id="psCvTxt">–</small><div class="daybar" id="dbCv" aria-hidden="true"></div></div>
+    <div class="pi"><span class="lbl">Programma tapwater</span><b id="psSwwMode">–</b><small id="psSwwTxt">–</small><div class="daybar sww" id="dbSww" aria-hidden="true"></div></div>
+    <a class="btn ghost" href="#bediening">Bediening</a>
+  </div>
+
+  <div class="tiles main">
+    <div class="tile t-sup"><span class="lbl">Aanvoer</span><b id="t_aanvoer">–</b><small>doel <span id="t_doel">–</span></small></div>
+    <div class="tile t-ret"><span class="lbl">Retour</span><b id="t_retour">–</b><small>ΔT <span id="t_dt">–</span></small></div>
+    <div class="tile t-room"><span class="lbl">Vloerverwarming</span><b id="t_kamer">–</b><small id="t_kamernote">–</small></div>
+    <div class="tile t-dhw"><span class="lbl">Tapwater</span><b id="t_tapwater">–</b><small>setpoint <span id="t_swwset">–</span></small></div>
+    <div class="tile t-flow"><span class="lbl">Debiet</span><b id="t_debiet">–</b><small>pomp <span id="t_pomp">–</span></small></div>
+    <div class="tile t-pow"><span class="lbl">Warmte nu</span><b id="t_pth">–</b><small id="t_pelnote">elektrisch <span id="t_pel">–</span></small><small id="t_pthcalc" hidden>debiet × ΔT</small></div>
+    <div class="tile t-cop"><span class="lbl" id="t_coplbl">COP</span><b id="t_cop">–</b><small id="t_copnote">momentaan</small></div>
+    <div class="tile t-day"><span class="lbl">Vandaag</span><b id="t_today">–</b><small><span id="t_todaysplit">–</span></small></div>
+  </div>
+
+
+  <div class="grid2 wide1">
+    <div class="panel">
+      <div class="phead"><h2>Laatste 24 uur</h2><span class="hint">5-minuutwaarden</span></div>
+      <canvas id="cTemp" class="chart" height="220"></canvas>
+      <div class="legend" id="lgTemp"></div>
+    </div>
+    <div class="panel">
+      <div class="phead"><h2>Warmte en verbruik, 30 dagen</h2><a class="hint" href="#trends">meer in Trends</a></div>
+      <canvas id="cUse" class="chart" height="220"></canvas>
+      <div class="legend" id="lgUse"></div>
+      <p class="hint" id="useHint"></p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================ SCHEMA (1.18.7) -->
+<section id="v-schema" class="view" hidden>
+  <div class="panel">
+    <div class="phead"><h2>Schema van de installatie</h2><span class="hint" id="scState">–</span></div>
+    <div class="scwrap">
+    <!-- opbouw volgens de installatiehandleiding Loria duo 6000 (fig. 7) en onderdelenlijst module 023010 (1.18.9: pompblok met driewegklep in de retour, waarschijnlijk);
+         leidingloop in de module schematisch. JS zet dezelfde klassen als op #hp -->
+    <svg class="hp schema" id="sc" viewBox="0 78 1000 466" role="img" aria-label="Schema van de installatie met actuele waarden">
+      <text x="20" y="140" class="lab">Buitenunit</text>
+      <rect x="20" y="150" width="170" height="170" rx="6" class="box"/>
+      <circle cx="105" cy="235" r="60" class="hole"/>
+      <g class="fan"><g transform="translate(105 235) scale(1.6)"><path d="M0 0C5-4 15-11 27-11C33-6 31 3 22 8C14 11 6 7 0 0Z" transform="rotate(0)"/><path d="M0 0C5-4 15-11 27-11C33-6 31 3 22 8C14 11 6 7 0 0Z" transform="rotate(72)"/><path d="M0 0C5-4 15-11 27-11C33-6 31 3 22 8C14 11 6 7 0 0Z" transform="rotate(144)"/><path d="M0 0C5-4 15-11 27-11C33-6 31 3 22 8C14 11 6 7 0 0Z" transform="rotate(216)"/><path d="M0 0C5-4 15-11 27-11C33-6 31 3 22 8C14 11 6 7 0 0Z" transform="rotate(288)"/><circle r="6" class="hub"/></g></g>
+      <g class="grid"><circle cx="105" cy="235" r="20"/><circle cx="105" cy="235" r="40"/><circle cx="105" cy="235" r="60"/><path d="M45 235H165M105 175V295"/></g>
+      <text x="105" y="247" class="frost" text-anchor="middle">❄</text>
+      <text x="20" y="345" class="val" id="scOut">–</text>
+      <text x="20" y="365" class="val" id="scOdu">–</text>
+      <text x="20" y="385" class="lab">WOYA060LFCA · R410A</text>
+      <text x="20" y="409" class="val" id="scComp">–</text>
+      <text x="20" y="429" class="val" id="scPel">–</text>
+      <path class="refr" d="M190 205H300"/><path class="refr" d="M190 265H300"/>
+      <text x="204" y="197" class="lab">gas</text><text x="204" y="257" class="lab">vloeistof</text>
+      <text x="292" y="336" class="lab">koudemiddel</text><text x="292" y="354" class="val" id="scCond">–</text>
+      <rect x="282" y="104" width="566" height="384" rx="12" class="module"/>
+      <text x="292" y="96" class="lab">Binnenunit · module met vat</text>
+      <text x="300" y="164" class="lab">Condensor</text>
+      <rect x="300" y="170" width="46" height="140" rx="4" class="box"/>
+      <path class="grid" d="M308 182H338M308 198H338M308 214H338M308 230H338M308 246H338M308 262H338M308 278H338M308 294H338"/>
+      <rect x="740" y="310" width="100" height="170" rx="14" class="box"/>
+      <rect x="742" y="400" width="96" height="78" class="fill" id="scFill"/>
+      <path class="pipe sup trunk" d="M346 190H712"/>
+      <path class="pipe sup cv" d="M712 190H860"/>
+      <path class="pipe sup dhw" d="M712 190V350H752L800 362L752 374L800 386L752 398L800 410L752 422L800 434L752 446"/>
+      <path class="pipe ret dhw" d="M752 446V450H692"/>
+      <path class="pipe ret cv" d="M970 270V530H680V472"/>
+      <path class="pipe ret trunk" d="M668 450H400V290H346"/>
+      <circle cx="500" cy="190" r="4" class="sens"/><text x="478" y="214" class="val" id="scSup">–</text>
+      <g class="elem" id="scElCv"><rect x="420" y="178" width="50" height="24" rx="3"/><path d="M426 190l6-7l6 14l6-14l6 14l6-14l6 14l6-7"/></g>
+      <text x="388" y="150" class="lab">bijverwarming 3 kW</text><text x="388" y="166" class="val" id="scP7">–</text>
+      <path class="valve" d="M782 181V199L798 190Z"/><path class="valvemark" d="M798 181V199"/>
+      <text x="744" y="150" class="lab">terugslagklep</text>
+      <path class="valve" d="M668 440L680 450L668 460ZM692 440L680 450L692 460ZM670 472L680 462L690 472Z"/>
+      <circle cx="640" cy="450" r="12" class="valve"/><path class="pumpic" d="M646 443L632 450L646 457Z"/>
+      <text x="600" y="396" class="lab">pompblok (3)</text><text x="600" y="412" class="val" id="scValve">–</text><text x="600" y="428" class="val" id="scPump">–</text>
+      <circle cx="470" cy="450" r="4" class="sens"/><text x="440" y="476" class="val" id="scRet">–</text>
+      <rect x="392" y="330" width="16" height="20" rx="2" class="valve"/><path class="valvemark" d="M396 346L404 334M400 334H404V338"/>
+      <text x="416" y="334" class="lab">debietmeter</text><text x="416" y="352" class="val" id="scFlow">–</text>
+      <path class="pipe ret trunk stub" d="M540 450V424"/><ellipse cx="540" cy="406" rx="14" ry="18" class="box"/>
+      <text x="500" y="378" class="lab">expansievat 8 L</text>
+      <rect x="582" y="440" width="16" height="20" rx="2" class="valve"/><path class="valvemark" d="M585 444L595 456M595 444L585 456"/>
+      <text x="566" y="478" class="lab">vuilfilter</text>
+      <text x="742" y="282" class="lab" id="scDhwT">Vat 190 L</text>
+      <text x="742" y="300" class="val" id="scDhw">–</text>
+      <g class="elem" id="scElDhw"><rect x="812" y="436" width="20" height="34" rx="3"/><path d="M822 440l-5 5l10 5l-10 5l10 5l-5 5"/></g>
+      <path class="pipe" d="M840 330H884"/><text x="852" y="322" class="lab">warm uit (9)</text>
+      <path class="pipe" d="M840 466H884"/><text x="852" y="458" class="lab">koud in (8)</text>
+      <text x="742" y="498" class="val" id="scElDhwT">–</text><text x="742" y="516" class="val" id="scP8">–</text>
+      <text x="870" y="112" class="lab">Verwarming</text>
+      <rect x="860" y="120" width="130" height="150" rx="6" class="box"/>
+      <path class="grid" d="M872 140H978V154H872V168H978V182H872V196H978"/>
+      <text x="870" y="212" class="val" id="scCvMode">–</text>
+      <text x="870" y="232" class="val" id="scRoom">–</text>
+      <text x="870" y="252" class="val" id="scCvP">–</text>
+    </svg>
+    </div>
+    <p class="hint">Volgens de handleiding (fig. 7) en onderdelenlijst 023010; leidingen in de module schematisch.</p>
+    <div class="tscroll"><table class="data compact" id="scTable">
+      <thead><tr><th>Onderdeel</th><th>Register</th><th class="num">Nu</th></tr></thead>
+      <tbody>
+        <tr><td>Buitenvoeler</td><td class="mono">C6 6601</td><td class="num" id="sct_buiten">–</td></tr>
+        <tr><td>Luchtvoeler buitenunit</td><td class="mono">C4 74B6</td><td class="num" id="sct_odu">–</td></tr>
+        <tr><td>Condensatievoeler (27)</td><td class="mono">C4 748A</td><td class="num" id="sct_cond">–</td></tr>
+        <tr><td>Aanvoer T5 (25) · doel</td><td class="mono">C4 178F · C4 356E</td><td class="num" id="sct_sup">–</td></tr>
+        <tr><td>Retour T6 (26)</td><td class="mono">C4 17DA</td><td class="num" id="sct_ret">–</td></tr>
+        <tr><td>Vat T8 (28) · setpoint</td><td class="mono">C4 3561 · C1 74EC</td><td class="num" id="sct_dhw">–</td></tr>
+        <tr><td>Debietmeter (21)</td><td class="mono">C4 74B9</td><td class="num" id="sct_flow">–</td></tr>
+        <tr><td>Pomp (3) · stand (par. 70)</td><td class="mono">C4 1426 · 87 81B7</td><td class="num" id="sct_pump">–</td></tr>
+        <tr><td>Driewegklep (3)</td><td class="mono">87 F622</td><td class="num" id="sct_valve">–</td></tr>
+        <tr><td>Bijverwarming 3 kW (16) · par. 7</td><td class="mono">C6 72D6 · 87 8223</td><td class="num" id="sct_elcv">–</td></tr>
+        <tr><td>Element vat 1,6 kW (22) · par. 8</td><td class="mono">87 F68A · 87 8223</td><td class="num" id="sct_eldhw">–</td></tr>
+        <tr><td>Kamervoeler (optie) · setpoint</td><td class="mono">C6 1511 · C6 150F</td><td class="num" id="sct_room">–</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ============================================================ BEDIENING -->
+<section id="v-bediening" class="view" hidden>
+  <div class="panel ctrl">
+    <div class="phead"><h2>Toegang</h2><span class="hint" id="ctlWr"></span></div>
+    <p class="hint">Elke schrijfactie slijt het EEPROM van de Loria-regelaar een beetje. Schrijf daarom alleen wat nodig is; zie <a href="#systeem">Systeem → Waarom zo weinig schrijfacties</a>. De installateursinstellingen staan ook onder Instellingen.</p>
+    <div class="row">
+      <div><b>Schrijven naar Loria toestaan</b><small id="writeNote">Staat na elke herstart uit en gaat na 15 minuten vanzelf uit.</small></div>
+      <label class="sw warn"><input type="checkbox" id="writeSw"><span></span></label>
+    </div>
+    <div class="row">
+      <div><b>Status-LED's</b><small>Blauw brandt 1 seconde bij elke leesronde, rood knippert bij een storing.</small></div>
+      <label class="sw"><input type="checkbox" id="ledSw"><span></span></label>
+    </div>
+    <div class="readres" id="ctlOut" hidden></div>
+  </div>
+  <div class="grid2">
+    <div class="panel ctrl">
+      <div class="phead"><h2>Verwarming</h2></div>
+      <p class="progtxt" id="bCvTxt">–</p>
+      <div class="row">
+        <div><b>Bedrijfsstand</b><small>Parameter MODE (87 8241). PROG volgt het weekprogramma; buiten de programmablokken geldt eco.</small></div>
+        <div class="seg modeseg" data-key="modus_cv" role="group" aria-label="Bedrijfsstand verwarming"><button data-v="0">Uit</button><button data-v="2">Eco</button><button data-v="3">Comfort</button><button data-v="4">PROG</button></div>
+      </div>
+      <div class="row">
+        <div><b>Kamersetpoint comfort</b><small>87 8247 · 16–24 °C, niet lager dan eco · nu <span id="curRoom">–</span>. Nu actief op de Loria: <span id="curAct">–</span>.<span id="measRoom"></span><span id="spWarn" class="warnTxt"></span></small></div>
+        <form class="inline" id="spForm"><input id="spVal" type="number" min="16" max="24" step="0.5" aria-label="Kamersetpoint comfort in °C"><button type="submit" class="btn">Schrijven</button></form>
+      </div>
+      <div class="row">
+        <div><b>Kamersetpoint eco</b><small>87 824B · 16–24 °C, niet hoger dan comfort · nu <span id="curRoomEco">–</span>. Geldt in stand Eco en buiten de PROG-blokken.</small></div>
+        <form class="inline valform" data-key="kamer_eco"><input type="number" min="16" max="24" step="0.5" aria-label="Kamersetpoint eco in °C"><button type="submit" class="btn">Schrijven</button></form>
+      </div>
+      <h3 class="sub">Stooklijn en circuit <span class="hint">alleen lezen</span></h3>
+      <dl class="kv" id="bCvRo"></dl>
+    </div>
+    <div class="panel ctrl">
+      <div class="phead"><h2>Tapwater</h2></div>
+      <p class="progtxt" id="bSwwTxt">–</p>
+      <div class="row">
+        <div><b>Bedrijfsstand</b><small>Parameter SWW-MODE (87 8243). PROG volgt het weekprogramma (comfortblokken), daarbuiten eco.</small></div>
+        <div class="seg modeseg" data-key="modus_tapwater" role="group" aria-label="Bedrijfsstand tapwater"><button data-v="0">Uit</button><button data-v="2">Eco</button><button data-v="3">Comfort</button><button data-v="4">PROG</button></div>
+      </div>
+      <div class="row">
+        <div><b>Comfort-temperatuur</b><small>87 817A · 45–60 °C · nu <span id="curSwwC">–</span></small></div>
+        <form class="inline valform" data-key="sww_comfort"><input type="number" min="45" max="60" step="1" aria-label="Comfort-temperatuur tapwater"><button type="submit" class="btn">Schrijven</button></form>
+      </div>
+      <div class="row">
+        <div><b>Eco-temperatuur</b><small>87 8264 · 35–50 °C · nu <span id="curSwwE">–</span></small></div>
+        <form class="inline valform" data-key="sww_eco"><input type="number" min="35" max="50" step="1" aria-label="Eco-temperatuur tapwater"><button type="submit" class="btn">Schrijven</button></form>
+      </div>
+      <div class="row">
+        <div><b>Nu opwarmen</b><small id="heatTxt">Zet de stand op comfort tot de lading klaar is en daarna terug (2 schrijfacties).</small></div>
+        <div class="btnrow"><button class="btn" id="heatNow" type="button">Nu opwarmen</button><button class="btn ghost" id="heatStop" type="button" hidden>Stoppen</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel ctrl" id="pzPanel">
+    <div class="phead"><h2>Pauze verwarming</h2><span class="hint" id="pzP36"></span></div>
+    <p class="progtxt" id="pzNow">–</p>
+    <div class="row">
+      <div><b>Pauze starten</b><small>Via de par. 36-timer (87 F1E8) in het werkgeheugen: geen EEPROM-slijtage. Alleen de verwarming stopt, tapwater gaat door. Draait de compressor, dan stopt hij direct (kost een start). De pomp staat na ~3 min stil tot de pauze voorbij is. Werkt alleen als par. 36 groter is dan 0.</small></div>
+      <form class="inline" id="pzForm"><input id="pzMin" type="number" min="1" max="240" step="1" value="20" aria-label="Pauze in minuten"><span class="hint">min</span><button type="submit" class="btn">Starten</button><button type="button" class="btn ghost" id="pzStop">Stoppen</button></form>
+    </div>
+    <div class="row">
+      <div><b>Automatisch</b><small id="pzAutoTxt">–</small></div>
+      <a class="btn ghost" href="#slim">Instellen</a>
+    </div>
+  </div>
+  <div class="panel" id="progPanel">
+    <div class="phead"><h2>Weekprogramma's</h2><div class="ctrls"><span class="hint" id="progAt"></span><button class="btn ghost" id="progRefresh" type="button">Opnieuw lezen</button></div></div>
+    <p class="hint">De regelaar werkt met de programma's in zijn werkgeheugen. Loribus kan die tijden schrijven: dat slijt het EEPROM niet. Het display toont de tijden uit het EEPROM; na een stroomuitval of na opslaan op het display gaat de regelaar weer daarvan uit. Gekleurd = comfort, leeg = eco. De lijn is de huidige tijd van de Loria.</p>
+    <div class="row">
+      <div><b>Wie is leidend?</b><small id="leadTxt">Display: Loribus schrijft alleen als jij op Schrijven drukt; wijzigingen op het display blijven gelden. Loribus: Loribus onthoudt het programma, controleert het elke 10 minuten en zet het terug na een stroomuitval of een wijziging op het display (max. 12× per dag).</small></div>
+      <div class="seg" id="leadSeg" role="group" aria-label="Leidend programma"><button data-v="0">Display</button><button data-v="1">Loribus</button></div>
+    </div>
+    <p class="hint" id="clockTxt"></p>
+    <div class="readres" id="progOut" hidden></div>
+    <div class="weeks">
+      <div>
+        <h3 class="sub">Verwarming <span class="hint" id="cvDiff"></span></h3>
+        <div class="week" id="weekCv"></div>
+        <details class="progedit" data-blk="cv"><summary>Tijden wijzigen</summary><div class="pe" id="peCv"></div></details>
+      </div>
+      <div>
+        <h3 class="sub">Tapwater <span class="hint" id="swwDiff"></span></h3>
+        <div class="week sww" id="weekSww"></div>
+        <details class="progedit" data-blk="sww"><summary>Tijden wijzigen</summary><div class="pe" id="peSww"></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ TRENDS -->
+<section id="v-trends" class="view" hidden>
+  <!-- 1.18.16: buitentemperatuur en SCOP (van Overzicht hierheen), zelfde tegels als op Overzicht -->
+  <div class="tiles main five">
+    <div class="tile t-out"><span class="lbl">Buiten</span><b id="t_buiten">–</b><small id="t_bunote">gemiddeld <span id="t_bu">–</span></small></div>
+    <div class="tile t-out"><span class="lbl">Buiten vandaag</span><b id="t_tday">–</b><small id="t_tdaynote">–</small></div>
+    <div class="tile t-scop wide"><span class="lbl" id="t_scopSlbl">SCOP seizoen</span><b id="t_scopS">–</b><small id="t_scopSnote">–</small><small class="sub2" id="t_scopSnote2"></small></div>
+    <div class="tile t-scop"><span class="lbl" id="t_scop30lbl">SCOP 30 dagen</span><b id="t_scop30">–</b><small id="t_scop30note">–</small><small class="sub2" id="t_scop30note2"></small></div>
+    <div class="tile t-scop"><span class="lbl" id="t_scop7lbl">SCOP 7 dagen</span><b id="t_scop7">–</b><small id="t_scop7note">–</small><small class="sub2" id="t_scop7note2"></small></div>
+  </div>
+  <div class="panel" id="anomPanel">
+    <div class="phead"><h2>Afwijkingsdetectie</h2><label class="sw" title="Afwijkingsdetectie aan of uit"><input type="checkbox" id="anomOn"><span></span></label></div>
+    <p class="hint">Loribus leert 14 dagen hoe jouw installatie normaal werkt (per pompstand en per buitentemperatuur) en meldt het als dat blijvend verandert. Alleen lezen.</p>
+    <div class="tscroll"><table class="data compact" id="anomTable"></table></div>
+    <div class="btnrow"><span class="hint" id="anomInfo"></span><button class="btn ghost" id="anomRelearn" type="button">Opnieuw leren</button></div>
+  </div>
+  <div class="panel">
+    <div class="phead"><h2>Compressor en ontdooien vandaag</h2><span class="hint" id="compSrc"></span></div>
+    <dl class="kv" id="compStats"></dl>
+  </div>
+  <div class="panel">
+    <div class="phead">
+      <h2 id="trendTitle">Warmte per dag</h2>
+      <div class="ctrls">
+        <div class="seg" id="tPeriod" role="group" aria-label="Periode">
+          <button data-p="30" aria-pressed="true">30 dagen</button><button data-p="90">90 dagen</button><button data-p="m">Per maand</button><button data-p="y">Per jaar</button>
+        </div>
+        <select id="tMetric" aria-label="Grootheid">
+          <option value="heat">Warmte (CV + tapwater)</option>
+          <option value="elec">Elektrisch verbruik</option>
+          <option value="cop">COP</option>
+          <option value="tout">Buitentemperatuur</option>
+          <option value="starts">Compressorstarts</option>
+          <option value="hours">Draaiuren compressor</option>
+          <option value="defrost">Ontdooicycli</option>
+        </select>
+        <select id="tYear" aria-label="Jaar" hidden></select>
+      </div>
+    </div>
+    <canvas id="cTrend" class="chart" height="300"></canvas>
+    <div class="legend" id="lgTrend"></div>
+    <div class="empty" id="trendEmpty" hidden>
+      <b>Nog geen dagtotalen</b>
+      <p>Loribus sluit elke dag om middernacht af en bewaart dan warmte, verbruik, buitentemperatuur en compressorstarts. Na de eerste nacht staat hier de eerste staaf; de opslag is genoeg voor meer dan 100 jaar.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="phead"><h2>Vergelijk jaren per maand</h2><span class="hint">warmte in kWh</span></div>
+    <canvas id="cYears" class="chart" height="240"></canvas>
+    <div class="legend" id="lgYears"></div>
+  </div>
+  <div class="panel">
+    <div class="phead">
+      <h2>Detail</h2>
+      <div class="seg" id="rangeSeg" role="group" aria-label="Periode">
+        <button data-h="8">8 uur</button><button data-h="24" aria-pressed="true">24 uur</button><button data-h="72">3 dagen</button><button data-h="168">7 dagen</button><button data-h="336">14 dagen</button>
+      </div>
+    </div>
+    <canvas id="cDet" class="chart" height="240"></canvas>
+    <div class="legend" id="lgDet"></div>
+    <p class="hint" id="detBand"></p>
+    <h2 class="sub">Vermogen</h2>
+    <canvas id="cPow" class="chart" height="160"></canvas>
+    <div class="legend" id="lgPow"></div>
+    <p class="hint" id="powHint"></p>
+    <div id="wtDetBox" hidden>
+      <h2 class="sub">Volglijst</h2>
+      <canvas id="cWtDet" class="chart" height="200"></canvas>
+      <div class="legend" id="lgWtDet"></div>
+      <p class="hint" id="wtDetHint"></p>
+    </div>
+    <p class="hint" id="recentHint"></p>
+  </div>
+  <div class="panel">
+    <div class="phead"><h2>Stooklijn</h2><span class="hint">aanvoer tegen buitentemperatuur, alleen verwarmen</span></div>
+    <canvas id="cCurve" class="chart" height="280"></canvas>
+    <div class="legend" id="lgCurve"></div>
+    <div class="curveres" id="curveRes"></div>
+  </div>
+  <div class="panel">
+    <div class="phead"><h2 id="tblTitle">Overzicht</h2><a class="btn ghost" href="/api/v1/history/days.csv" id="dlDays">Dagtotalen downloaden (CSV)</a></div>
+    <div class="tscroll"><table class="data" id="trendTable"></table></div>
+    <p class="hint" id="tblHint"></p>
+  </div>
+</section>
+
+<!-- ============================================================ SLIM STOKEN -->
+<section id="v-slim" class="view" hidden>
+  <div class="grid2">
+    <div class="panel" id="pzSlim">
+      <div class="phead"><h2>Pauzes verwarming</h2><span class="hint" id="pzSlimP36"></span></div>
+      <p class="progtxt" id="pzSlimNow">–</p>
+      <p class="hint">Loribus verlengt alleen de uit-tijd na een stop die de Loria zelf maakt, dus er komt nooit een start bij. Dat gaat via de par. 36-timer in het werkgeheugen (87 F1E8), zonder EEPROM-slijtage. Alleen de verwarming stopt; tapwater gaat door. Vereist par. 36 groter dan 0 (aanrader 4). Geen pauze na tapwater of rond ontdooien. Handmatig starten of stoppen: <a href="#bediening">Bediening</a>.</p>
+      <form id="pzCfgForm" class="cfg pzcfg">
+        <label class="chk"><input type="checkbox" id="c_pz_auto" name="pz_auto"> Pendelrem: na een korte run langer uit</label>
+        <label>Werkwijze<select id="c_pz_mode" name="pz_mode"><option value="lerend">Lerend: pauze per buitentemperatuur, leert van de volgende run</option><option value="vast">Vast: altijd de uit-tijd hieronder</option></select></label>
+        <label>Doel minimale runtijd (min)<input id="c_pz_min_run" name="pz_min_run" type="number" min="5" max="120"><small>Een run korter dan dit telt als pendelen. Standaard 30.</small></label>
+        <label>Uit-tijd na een korte run (min)<input id="c_pz_off" name="pz_off" type="number" min="5" max="120"><small>Vast: altijd deze uit-tijd. Lerend: startwaarde per band; daarna past Loribus hem zelf aan.</small></label>
+        <label class="chk"><input type="checkbox" id="c_pz_price" name="pz_price"> Dynamisch contract: in dure uren na elke stop langer uit</label>
+        <label>Uit-tijd in dure uren (min)<input id="c_pz_price_off" name="pz_price_off" type="number" min="5" max="120"><small>Duur = de duurste 30 % van de bekende uren (loribus/invoer/prijzen).</small></label>
+        <label class="chk"><input type="checkbox" id="c_pz_sun" name="pz_sun"> Zonnepanelen: bij teruglevering geen pauze en een eigen pauze afbreken</label>
+        <label>Teruglevering vanaf (W)<input id="c_pz_sun_w" name="pz_sun_w" type="number" min="100" max="6000" step="50"><small>loribus/invoer/net_vermogen, negatief = teruglevering.</small></label>
+        <label>Langste pauze per keer (min)<input id="c_pz_max" name="pz_max" type="number" min="10" max="240"></label>
+        <label>Automatische pauzes samen per dag (min)<input id="c_pz_day_max" name="pz_day_max" type="number" min="30" max="1440"></label>
+        <label>Geen pauze onder buiten (°C)<input id="c_pz_tmin" name="pz_tmin" type="number" min="-15" max="15" step="0.5"></label>
+        <label>Geen pauze als de koudste kamer kouder is dan (°C)<input id="c_pz_room_min" name="pz_room_min" type="number" min="15" max="22" step="0.5"><small>loribus/invoer/kamertemp_min; zonder invoer telt dit niet.</small></label>
+        <div class="savebar"><span id="pzCfgMsg" class="hint" role="status"></span><button class="btn" type="submit">Opslaan</button></div>
+      </form>
+      <div id="pzLearnBox" hidden>
+        <h2 class="sub">Geleerde pauzes per buitentemperatuur</h2>
+        <div class="tscroll"><table class="data" id="pzLearn"><thead><tr><th>Buiten</th><th>Pauze</th><th>Run erna (gem.)</th><th>Keren</th><th>Laatste</th></tr></thead><tbody></tbody></table></div>
+        <p class="hint" id="pzLearnTxt"></p>
+        <div class="btnrow"><button type="button" class="btn ghost" id="pzLearnReset">Geleerde pauzes wissen</button></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Externe invoer (MQTT)</h2>
+      <dl class="kv" id="slimIn"></dl>
+      <h2 class="sub">Vandaag</h2>
+      <div class="kpis" id="slimToday"></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="phead"><h2>Prijzen komende 24 uur</h2><span class="hint" id="planNote"></span></div>
+    <div class="plan" id="slimPlan"></div>
+    <div class="hours" id="slimHours"></div>
+    <div class="plegend"><span><i class="l"></i>Duur uur: pauzes langer (als "dynamisch contract" aan staat)</span><span><i class="pc"></i>Prijs goedkoop</span><span><i class="pd"></i>Prijs duur</span></div>
+  </div>
+
+</section>
+
+<!-- ============================================================ REGISTERS -->
+<section id="v-registers" class="view" hidden>
+  <div class="panel">
+    <div class="phead"><h2>Uitgelezen registers</h2><span class="hint" id="regHint"></span></div>
+    <div class="tscroll"><table class="data" id="regTable"></table></div>
+  </div>
+  <div class="panel">
+    <h2>Volglijst</h2>
+    <p class="hint">Extra codes die elke ronde worden meegelezen, één per regel (max. 32). Handig om onbekende registers te volgen.</p>
+    <textarea id="watchList" rows="5" spellcheck="false" aria-label="Volglijst"></textarea>
+    <div class="btnrow"><button class="btn" id="watchSave">Opslaan</button><button class="btn ghost" id="watchProbe" type="button">Instellingen onderzoeken (05-codes)</button></div>
+    <p class="hint">"Instellingen onderzoeken" zet de 05-codes uit de registeranalyse in de volglijst. Verander daarna één parameter op het display en kijk welke waarde meebeweegt. Alleen lezen.</p>
+    <div class="btnrow"><button class="btn ghost" id="watchFinds" type="button">Dump-vondsten toevoegen</button></div>
+    <p class="hint">"Dump-vondsten toevoegen" zet de RAM-adressen uit de dumps van 29 november erbij (compressor %, vraag CV/tapwater, energietellers, actief kanaal, compressortimers), met een passende weergave.</p>
+  </div>
+  <div class="panel">
+    <div class="phead"><h2>Volglijst: weergave en trend</h2>
+      <div class="seg" id="wtSeg" role="group" aria-label="Periode">
+        <button data-h="1">1 uur</button><button data-h="4" aria-pressed="true">4 uur</button><button data-h="24">24 uur</button><button data-h="168">7 dagen</button>
+      </div>
+    </div>
+    <p class="hint">Elke minuut wordt de laatste waarde van elke volglijstcode bewaard, 7 dagen lang (ook na herstart). Kies per code hoe de ruwe 2 bytes gelezen worden. Bij 87-codes is het antwoord [adres+1, adres]: "hoge byte" is dus adres+1. "In Trends" zet de code ook in Trends → Detail.</p>
+    <div class="tscroll"><table class="data compact" id="watchTable"></table></div>
+    <div class="btnrow"><button class="btn" id="wtFmtSave" type="button">Weergave opslaan</button></div>
+    <canvas id="cWt" class="chart" height="240"></canvas>
+    <div class="legend" id="lgWt"></div>
+    <p class="hint" id="wtHint"></p>
+    <div class="btnrow"><button class="btn ghost" id="wtCsv" type="button">CSV van deze periode</button><button class="btn ghost danger" id="wtClear" type="button">Trend wissen</button></div>
+  </div>
+  <div class="panel" id="xPanel">
+    <div class="phead"><h2>Expert: waarde schrijven</h2><span class="hint" id="xLockTxt">vergrendeld</span></div>
+    <p class="hint">Schrijft één 16-bit waarde naar 87 8131–8300 met functie 0x42 (ook in het werkgeheugen: programmablok F94A–FA20 en pauzetimer F1E8 van par. 36; daar geen EEPROM-slijtage). Gebied C4: alleen de klok en test 356E. Gebied C6 en 87 F275/F4B5/FCD0: testen minimale draaitijd (werkgeheugen). Alleen voor onderzoek: een verkeerde waarde kan de Loria verkeerd laten regelen of in storing zetten. Noteer altijd de oude waarde, zodat je kunt terugzetten.</p>
+    <form class="inline" id="xPinForm"><input id="xPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Code" aria-label="Code"><button class="btn" type="submit">Ontgrendelen</button></form>
+    <div id="xBody" hidden>
+      <p class="hint" id="xWe"></p>
+      <div class="dform">
+        <label>Gebied<select id="xArea"><option value="87">87 (parameters)</option><option value="C4">C4 (klok, test)</option><option value="C6">C6 (test)</option></select></label>
+        <label>Adres (hex)<input id="xAddr" maxlength="4" placeholder="8247" spellcheck="false"></label>
+        <label>Waarde (dec of 0x…)<input id="xVal" placeholder="210 of 0x00D2" spellcheck="false"></label>
+      </div>
+      <p class="hint" id="xClkHint" hidden>Klok (test, volgens LacsapOV): 7786 = uur en minuut (UU:MM), 7779 = maand en dag (DD-MM), 7776 = jaar. Waarde <b>nu</b> neemt de netwerktijd op het moment van bevestigen. De seconden zijn niet te zetten: de Loria kan tot een minuut verschillen.</p>
+      <details class="howto"><summary>Testen minimale draaitijd (werkgeheugen)</summary>
+        <p class="hint">Doe elke test tijdens een CV-run, ongeveer 5 minuten na de start. Grenzen: aanvoer 15–35 °C en onder par. 32, kamer 15–22 °C, hooguit 5 K verschil met de huidige waarde, vraag 0–100, niet tijdens tapwater. Na het schrijven volgt Loribus de waarde na 1, 5, 15, 30, 60 en 120 s. Staat onze waarde er na 10 minuten nog, dan zet Loribus de oude terug.</p>
+        <div class="btnrow" id="xTests">
+          <button class="btn ghost" type="button" data-t="87F275" title="Gewenste aanvoer ×10 (werkgeheugen)">T1 aanvoer F275</button>
+          <button class="btn ghost" type="button" data-t="87FCD0" title="Vraag CV (lage byte)">T2 vraag FCD0</button>
+          <button class="btn ghost" type="button" data-t="C6150F" title="Actief kamersetpoint">T3 kamer C6 150F</button>
+          <button class="btn ghost" type="button" data-t="C61504" title="Gewenste aanvoer (Info 4)">T4 aanvoer C6 1504</button>
+          <button class="btn ghost" type="button" data-t="C4356E" title="Actief aanvoerdoel">T5 aanvoerdoel C4 356E</button>
+          <button class="btn ghost" type="button" data-t="87F4B5" title="Kopie van F275">T6 kopie F4B5</button>
+        </div>
+        <p class="hint" id="xTestHint"></p>
+      </details>
+      <label class="chk"><input type="checkbox" id="xForce"> Toch schrijven als de waarde gelijk is (test)</label>
+      <div class="btnrow">
+        <button class="btn ghost" id="xRead" type="button">Alleen lezen</button>
+        <button class="btn" id="xPrep" type="button">Lees en vergelijk</button>
+        <button class="btn danger" id="xConf" type="button" hidden>Bevestig: schrijven</button>
+        <button class="btn ghost" id="xCancel" type="button" hidden>Annuleren</button>
+        <button class="btn danger" id="xRestore" type="button" hidden>Terugzetten</button>
+        <a class="btn ghost" href="/api/v1/expertlog.csv" download="expert_writes.csv">Logboek (CSV)</a>
+        <button class="btn ghost" id="xLockBtn" type="button">Vergrendelen</button>
+      </div>
+      <div class="readres" id="xOut"></div>
+      <div class="tscroll" id="xFollowWrap" hidden><table class="data compact" id="xFollow"></table></div>
+      <p class="hint" id="xWr"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ INSTELLINGEN -->
+<section id="v-instellingen" class="view" hidden>
+  <form id="cfgForm" class="cfg">
+    <fieldset class="panel">
+      <legend>WiFi</legend>
+      <label>Netwerk<span class="combo"><input id="c_wifi_ssid" name="wifi_ssid" list="ssids" autocomplete="off"><button type="button" class="btn ghost" id="scanBtn">Zoeken</button></span></label>
+      <datalist id="ssids"></datalist>
+      <label>Wachtwoord<input id="c_wifi_pass" name="wifi_pass" type="password" autocomplete="new-password"></label>
+      <label>Apparaatnaam<input id="c_hostname" name="hostname" pattern="[A-Za-z0-9\-]{1,31}"><small>Adres wordt http://naam.local</small></label>
+      <label>Wachtwoord noodnetwerk<input id="c_ap_pass" name="ap_pass" type="password" minlength="8" autocomplete="new-password"><small>Netwerk "Loribus-instellen" als WiFi niet lukt</small></label>
+    </fieldset>
+    <fieldset class="panel">
+      <legend>MQTT</legend>
+      <label class="chk"><input type="checkbox" id="c_mqtt_enabled" name="mqtt_enabled"> MQTT gebruiken</label>
+      <label>Broker (IP of naam)<input id="c_mqtt_host" name="mqtt_host" placeholder="192.168.1.10"></label>
+      <label>Poort<input id="c_mqtt_port" name="mqtt_port" type="number" min="1" max="65535"></label>
+      <label>Gebruiker<input id="c_mqtt_user" name="mqtt_user" autocomplete="off"></label>
+      <label>Wachtwoord<input id="c_mqtt_pass" name="mqtt_pass" type="password" autocomplete="new-password"></label>
+      <label>Topic-voorvoegsel<input id="c_mqtt_prefix" name="mqtt_prefix"></label>
+      <label class="chk"><input type="checkbox" id="c_discovery" name="discovery"> Automatisch aanmelden (Home Assistant, openHAB, Domoticz)</label>
+      <label>Discovery-voorvoegsel<input id="c_discovery_prefix" name="discovery_prefix"><small>Standaard homeassistant; ook voor openHAB en Domoticz</small></label>
+      <label class="chk"><input type="checkbox" id="c_ext_control" name="ext_control"> Bediening via MQTT toestaan</label>
+      <p class="hint">Staat dit aan, dan mag een ander systeem de bedrijfsstanden, het eco-setpoint, de tapwatertemperaturen, "nu opwarmen" en de installateursinstellingen (stooklijn, max. aanvoer, par. 7, 8, 71, 73) schrijven via <code>loribus/set/…</code>. Lezen kan altijd. Elke opdracht gaat door dezelfde controles als de webpagina: "Schrijven naar Loria toestaan" (ook via <code>set/schrijven</code>), grenzen, dagteller, rem en teruglezen. Het resultaat staat op <code>loribus/bediening/resultaat</code>. Het kamersetpoint comfort (<code>set/kamersetpoint</code>) werkte al en blijft altijd beschikbaar.</p>
+      <details class="howto"><summary>Topics</summary>
+        <pre class="topics">Lezen (Loribus publiceert, retained)
+  loribus/status                    online / offline
+  loribus/state                     alles als JSON
+  loribus/&lt;register&gt;                bijv. aanvoer, retour, tapwater, kamer_eco
+  loribus/modus_cv_tekst            Uit / Eco / Comfort / PROG
+  loribus/modus_tapwater_tekst      idem
+  loribus/programma/verwarming      tekst, bijv. "PROG · comfort 20,0 °C (hele week)"
+  loribus/programma/tapwater
+  loribus/nu_opwarmen               ON / OFF
+  loribus/thermisch_vermogen        kW, meting van de Loria (FCD0 + FCD4)
+  loribus/cop_geschat               geschatte COP (0 = compressor uit)
+  loribus/par7, par8, par71, par73  installateursparameters (1 / 0)
+  loribus/bediening/resultaat       JSON na elke schrijfactie
+
+Schrijven (Loribus luistert)
+  loribus/set/schrijven             ON / OFF   (gaat na 15 min vanzelf uit)
+  loribus/set/kamersetpoint         18–22      (°C, comfort)
+  loribus/set/modus_cv              uit / eco / comfort / prog   (of 0 / 2 / 3 / 4)
+  loribus/set/modus_tapwater        idem
+  loribus/set/kamer_eco             16–24      (°C, stap 0,5)
+  loribus/set/sww_comfort           45–60      (°C)
+  loribus/set/sww_eco               35–50      (°C)
+  loribus/set/nu_opwarmen           ON / OFF
+  loribus/set/stooklijn_helling     0,2–1,5    (par. 30, EEPROM)
+  loribus/set/stooklijn_verschuiving  −5…5     (K, par. 31, EEPROM)
+  loribus/set/max_aanvoer           30–45      (°C, par. 32, EEPROM)
+  loribus/set/par7, par8            1 = verboden, 0 = toegestaan (EEPROM)
+  loribus/set/par71                 1 = automatisch, 0 = handmatig (EEPROM)
+  loribus/set/par73                 1 = antilegionella aan, 0 = uit (EEPROM)
+
+Invoer (voor COP en slim stoken)
+  loribus/invoer/elektrisch_vermogen   W (of kW), getal of JSON {"power": 850}
+  loribus/invoer/net_vermogen          W, negatief = teruglevering
+  loribus/invoer/prijzen               JSON met uur- of kwartierprijzen
+  loribus/invoer/kamertemp_min         °C, koudste kamer
+  loribus/invoer/kamertemp_max         °C, warmste kamer</pre>
+      </details>
+    </fieldset>
+    <fieldset class="panel" id="copSet">
+      <legend>COP en stroomverbruik</legend>
+      <p class="hint">De Loria meet zelf geen stroom. Publiceer het vermogen van een aparte kWh-meter op de groep van de warmtepomp via MQTT naar Loribus, vanuit je smart-home-systeem (Home Assistant, Homey, openHAB, Domoticz), Node-RED of de meter zelf. Dan berekent Loribus de gemeten COP en het verbruik per dag. Staat dit uit, dan toont het overzicht alleen de geschatte COP (zie hieronder) en verdwijnt het elektrisch verbruik van de pagina.</p>
+      <label class="chk"><input type="checkbox" id="c_cop_enabled" name="cop_enabled"> COP berekenen</label>
+      <label>Topic vermogen<input id="c_elec_topic" name="elec_topic" placeholder="loribus/invoer/elektrisch_vermogen"><small>Actueel vermogen van de warmtepomp. Bericht mag een getal zijn (850) of JSON ({"power": 850}).</small></label>
+      <label>Eenheid vermogen<select id="c_elec_unit" name="elec_unit"><option value="W">W</option><option value="kW">kW</option></select></label>
+      <label>Topic meterstand (kWh, optioneel)<input id="c_energy_topic" name="energy_topic" placeholder="loribus/invoer/elektrisch_meterstand"><small>Nauwkeuriger voor het verbruik per dag. Alleen een tussenmeter van de warmtepomp, niet de slimme meter van het hele huis.</small></label>
+      <label>Factor geschatte COP<input id="c_cop_est_factor" name="cop_est_factor" type="number" min="0.3" max="0.7" step="0.01"><small>Zonder stroommeting toont Loribus een <b>geschatte</b> COP: factor × Carnot-COP, met condensatie = aanvoer + 3 K en verdamping = luchtvoeler buitenunit − 6 K. Standaard 0,45. Met een stroommeting kun je de factor zo kiezen dat de schatting de gemeten COP volgt. Het blijft een schatting; de gemeten COP staat apart.</small></label>
+      <p class="hint" id="copState"></p>
+    </fieldset>
+    <fieldset class="panel">
+      <legend>Meldingen</legend>
+      <p class="hint">Gaan naar MQTT (loribus/melding) en staan op het overzicht. 0 = uit.</p>
+      <label>Loria offline langer dan (min)<input id="c_al_offline_min" name="al_offline_min" type="number" min="0" max="1440"></label>
+      <label>Tapwater 30 min onder (°C)<input id="c_al_dhw_min" name="al_dhw_min" type="number" min="0" max="70" step="0.5"></label>
+      <label>Aanvoer verwarming: 5 min boven par. 32 + (K)<input id="c_al_sup_cv_margin" name="al_sup_cv_margin" type="number" min="0" max="20" step="0.5"><small>Par. 32 is de max. aanvoer (nu meestal 45 °C), dus standaard 50 °C.</small></label>
+      <label>Aanvoer tapwater: 5 min boven (°C)<input id="c_al_sup_dhw" name="al_sup_dhw" type="number" min="0" max="80" step="0.5"><small>Geldt tijdens en tot 15 min na tapwater.</small></label>
+      <label>Compressorstarts per dag meer dan<input id="c_al_starts_max" name="al_starts_max" type="number" min="0" max="500"></label>
+      <label>Ontdooicycli per dag meer dan<input id="c_al_defrost_max" name="al_defrost_max" type="number" min="0" max="255"></label>
+      <label>Klok Loria wijkt meer af dan (min, 0 = uit)<input id="c_al_clock_min" name="al_clock_min" type="number" min="0" max="120"></label>
+    </fieldset>
+    <fieldset class="panel">
+      <legend>LED's</legend>
+      <label class="chk"><input type="checkbox" id="c_led_night" name="led_night"> Nachtstand: LED's uit in deze periode</label>
+      <label>Van<input id="c_led_night_from" name="led_night_from" type="time"></label>
+      <label>Tot<input id="c_led_night_to" name="led_night_to" type="time"></label>
+    </fieldset>
+    <fieldset class="panel">
+      <legend>Loria</legend>
+      <label>Modbus-adres<input id="c_loria_addr" name="loria_addr" type="number" min="1" max="247"></label>
+      <label>Leesinterval (s)<input id="c_poll_s" name="poll_s" type="number" min="5" max="300"></label>
+      <label>Max. schrijfacties per EEPROM-pagina per dag<input id="c_wr_page_max" name="wr_page_max" type="number" min="1" max="200"><small>Geldt voor alles samen: Bediening, MQTT en expert. Standaard 10.</small></label>
+      <label>Schrijfrem per adres (min)<input id="c_wr_rem_min" name="wr_rem_min" type="number" min="0" max="240"><small>Minimale tijd tussen twee handmatige schrijfacties op hetzelfde adres (webpagina, MQTT, expert). 0 = uit. Standaard 15.</small></label>
+    </fieldset>
+    <fieldset class="panel">
+      <legend>Beveiliging webpagina</legend>
+      <label>Gebruiker<input id="c_web_user" name="web_user" placeholder="admin" autocomplete="off"></label>
+      <label>Wachtwoord<input id="c_web_pass" name="web_pass" type="password" autocomplete="new-password"><small>Leeg = geen wachtwoord. Aanrader zodra schrijven gebruikt wordt.</small></label>
+    </fieldset>
+    <fieldset class="panel">
+      <legend>Tijd</legend>
+      <label>Tijdzone (POSIX)<input id="c_tz" name="tz"><small>Nederland: CET-1CEST,M3.5.0,M10.5.0/3</small></label>
+      <label>NTP-server<input id="c_ntp" name="ntp"></label>
+    </fieldset>
+    <fieldset class="panel">
+      <legend>Weergave</legend>
+      <label>Taal van de webpagina<span class="seg" id="langSeg" role="group" aria-label="Taal"><button type="button" data-lang="nl">Nederlands</button><button type="button" data-lang="en">English</button></span><small>Wordt in deze browser onthouden; geldt niet voor MQTT en het logboek.</small></label>
+    </fieldset>
+    <div class="savebar"><span id="cfgMsg" class="hint" role="status"></span><button class="btn" type="submit">Opslaan</button></div>
+  </form>
+  <details class="panel ctrl instpanel" id="instPanel">
+    <summary><h2>Installateursinstellingen</h2><span class="hint">stooklijn, max. aanvoer en parameters 7, 8, 71, 73</span></summary>
+    <p class="hint warnTxt">Deze instellingen staan in het EEPROM van de regelaar, net als op het display in het installateursmenu. Elke wijziging telt mee in de schrijfbewaking en vraagt een tweede klik ter bevestiging. Loribus leest het hele woord, verandert alleen het eigen bit of byte en leest daarna terug. Helling en verschuiving delen één adres (825B), net als par. 7 en 8 (8223): na een wijziging geldt de schrijfrem (standaard 15 min) ook voor de andere.</p>
+    <p class="hint warnTxt" id="instWriteOff" hidden>Schrijven staat uit. Zet eerst <a href="#bediening">Bediening → Schrijven naar Loria toestaan</a> aan; dat gaat na 15 minuten vanzelf weer uit. De automaat voor par. 8 heeft dat niet nodig.</p>
+    <div class="row">
+      <div><b>Stooklijn helling (par. 30)</b><small>87 825B lage byte ×10 · 0,2–1,5 · nu <span id="curHelling">–</span>. De verschuiving (par. 31, hoge byte) blijft staan.</small></div>
+      <form class="inline instform" data-key="stooklijn_helling"><input type="number" min="0.2" max="1.5" step="0.1" aria-label="Stooklijn helling"><button type="submit" class="btn">Schrijven</button></form>
+    </div>
+    <div class="row">
+      <div><b>Stooklijn verschuiving (par. 31)</b><small>87 825B hoge byte ×10 met teken · −5 tot +5 K · nu <span id="curVersch">–</span>. De helling (par. 30, lage byte) blijft staan.</small></div>
+      <form class="inline instform" data-key="stooklijn_verschuiving"><input type="number" min="-5" max="5" step="0.1" aria-label="Stooklijn verschuiving"><button type="submit" class="btn">Schrijven</button></form>
+    </div>
+    <div class="row">
+      <div><b>Max. aanvoertemperatuur (par. 32)</b><small>87 81AF lage byte · 30–45 °C, nooit hoger dan 45 °C · nu <span id="curMaxAanv">–</span>. Lager dan wat de stooklijn vraagt topt de verwarming af (bij helling 0,6 en −10 °C buiten ongeveer 37–38 °C). De melding "aanvoer te warm" schuift mee.</small></div>
+      <form class="inline instform" data-key="max_aanvoer"><input type="number" min="30" max="45" step="1" aria-label="Max. aanvoertemperatuur"><button type="submit" class="btn">Schrijven</button></form>
+    </div>
+    <div class="row">
+      <div><b>Elektrisch element verwarming (par. 7)</b><small>87 8223 bit 2 · Verboden = het element mag niet bijspringen voor de verwarming.</small></div>
+      <div class="seg instseg" data-key="par7" role="group" aria-label="Par. 7"><button data-v="0">Toegestaan</button><button data-v="1">Verboden</button></div>
+    </div>
+    <div class="row">
+      <div><b>Elektrisch element tapwater (par. 8)</b><small>87 8223 bit 1 · Verboden = het element mag niet bijspringen voor tapwater. Dat blokkeert ook de antilegionellacyclus (par. 73).</small></div>
+      <div class="seg instseg" data-key="par8" role="group" aria-label="Par. 8"><button data-v="0">Toegestaan</button><button data-v="1">Verboden</button></div>
+    </div>
+    <div class="row">
+      <div><b>Automatische omschakeling stand-by (par. 71)</b><small>87 81E7 lage byte · Automatisch = de verwarming gaat in stand-by als het buiten warmer is dan par. 72 (nu <span id="curP72">–</span>). Par. 72 blijft staan.</small></div>
+      <div class="seg instseg" data-key="par71" role="group" aria-label="Par. 71"><button data-v="0">Handmatig</button><button data-v="1">Automatisch</button></div>
+    </div>
+    <div class="row">
+      <div><b>Antilegionella (par. 73)</b><small>87 8185 lage byte (00 / FF) · Elke vrijdag om 03:00 warmt het elektrische element het tapwater extra op. Vereist par. 8 = Toegestaan; anders geeft de Loria na 3 mislukte pogingen fout 148 (handleiding Loria duo 6000).</small></div>
+      <div class="seg instseg" data-key="par73" role="group" aria-label="Par. 73"><button data-v="0">Uit</button><button data-v="1">Aan</button></div>
+    </div>
+    <div class="row">
+      <div><b>Element tapwater vrijgeven voor antilegionella</b><small>Alleen als par. 73 aan staat en par. 8 op Verboden: Loribus zet par. 8 vrijdag om 02:30 op Toegestaan en na de cyclus weer op Verboden. Terug vanaf 04:00 als tapwaterlading, element vat en bijverwarming 15 min uit zijn, anders vanaf 06:00, uiterlijk 09:00 (klok van de Loria). Werkt ook als "Schrijven toestaan" uit staat. Twee EEPROM-schrijfacties per week. <span id="legState"></span></small></div>
+      <label class="sw"><input type="checkbox" id="legAuto"><span></span></label>
+    </div>
+    <p class="hint" id="instState"></p>
+  </details>
+</section>
+
+<!-- ============================================================ SYSTEEM -->
+<section id="v-systeem" class="view" hidden>
+  <div class="grid2">
+    <div class="panel"><h2>Apparaat</h2><dl class="kv" id="sysKv"></dl></div>
+    <div class="panel"><h2>Loria-bus</h2><dl class="kv" id="busKv"></dl></div>
+  </div>
+  <details class="panel instpanel" id="faultPanel">
+    <summary><h2>Foutcodes Loria</h2><span class="hint" id="fcNow"></span></summary>
+    <p class="hint">Uit de installatiehandleiding (§8.2 en §8.3). Loribus leest de code van het display mee (87 FCF5) en meldt hem op Overzicht, in het logboek en via MQTT (storing_code, storing_tekst en melding/storing_loria). Een kleine fout laat de warmtepomp doordraaien; een grote fout zet hem in de veiligheidsmodus. Na het oplossen: OK op het display.</p>
+    <div class="tscroll"><table class="data compact" id="fcMod"></table></div>
+    <h2 class="sub">Codes buitenunit (bij Er66, inforegel 18)</h2>
+    <p class="hint">Deze code staat alleen op het display (inforegel 18); het register is nog niet gevonden. Knipperlicht: LED 2 / LED 1 op de interfacekaart / LED op de EU-kaart.</p>
+    <div class="tscroll"><table class="data compact" id="fcOut"></table></div>
+  </details>
+  <div class="panel" id="lifePanel">
+    <h2>Schrijfacties en levensduur</h2>
+    <div class="kpis" id="szLife"></div>
+    <div class="lifebar" aria-hidden="true"><i id="szLifeBar"></i></div>
+    <p class="hint" id="szLifeTxt"></p>
+    <details class="howto"><summary>Waarom zo weinig schrijfacties?</summary>
+      <ul>
+        <li>Elke wijziging herschrijft een EEPROM-pagina van 32 bytes in de regelaar (ATxmega128D3: 30.000–80.000 cycli, Loribus rekent met 50.000).</li>
+        <li>De vaak gebruikte instellingen delen één pagina (87 8240–825F), ook wijzigingen op het display.</li>
+        <li>Doel 20 jaar: hooguit 2.500 schrijfacties per jaar, ongeveer 7 per dag.</li>
+        <li>Pauzes en weekprogramma's gaan via het werkgeheugen en slijten niets. Elke schrijfactie wordt eerst gelezen en overgeslagen als de waarde al klopt.</li>
+      </ul>
+    </details>
+  </div>
+  <div class="panel">
+    <div class="phead"><h2>Logboek</h2><div class="btnrow"><label class="chk"><input type="checkbox" id="logFollow" checked> volgen</label><a class="btn ghost" href="/api/v1/log">Downloaden</a></div></div>
+    <pre class="log" id="log"></pre>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h2>Firmware bijwerken</h2>
+      <p class="hint">Kies het bestand <code>loribus_x.y.z_update.bin</code> uit de map <code>bin</code> van de zip. Instellingen en historie blijven bewaard.</p>
+      <form id="fwForm" class="inline"><input type="file" id="fwFile" accept=".bin" aria-label="Firmwarebestand"><button class="btn" type="submit">Uploaden</button></form>
+      <progress id="fwProg" max="100" value="0" hidden></progress>
+      <p class="hint" id="fwMsg" role="status"></p>
+    </div>
+    <div class="panel">
+      <h2>Gegevens</h2>
+      <div class="btnrow wrap">
+        <a class="btn ghost" href="/api/v1/history/days.csv">Dagtotalen (CSV)</a>
+        <a class="btn ghost" href="/api/v1/history/recent.csv">5-minuutwaarden (CSV)</a>
+        <a class="btn ghost" href="/api/v1/state">Toestand (JSON)</a>
+      </div>
+      <h2 class="sub">Herstarten</h2>
+      <div class="btnrow"><button class="btn ghost" id="rebootBtn">Loribus herstarten</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">Loribus <span id="ver"></span> · <span id="clock"></span></footer>
+<script src="app.js"></script>
+</body>
+</html>

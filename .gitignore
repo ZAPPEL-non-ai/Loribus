@@ -1,0 +1,5 @@
+.pio/
+.vscode/
+firmware/src/web_assets.h
+firmware/src/storingen_gen.h
+*.bin
