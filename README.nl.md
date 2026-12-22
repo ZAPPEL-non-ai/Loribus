@@ -5,7 +5,7 @@ Een ESP32-S3-print die op de serviceconnector van de Loria komt, met een eigen w
 
 🇬🇧 [English version](README.md)
 
-**⬇ Firmware downloaden:** [`firmware/bin/`](firmware/bin/) of [Releases](../../releases) · [Aan de slag](#aan-de-slag)
+**▶ [Live demo](https://zappel-non-ai.github.io/Loribus/demo/)** (nepdata, draait in je browser) · **⬇ Firmware downloaden:** [`firmware/bin/`](firmware/bin/) of [Releases](../../releases) · [Aan de slag](#aan-de-slag)
 
 ![Overzicht](docs/images/overview-dark.png)
 

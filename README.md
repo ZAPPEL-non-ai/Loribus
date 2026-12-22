@@ -5,7 +5,7 @@ An ESP32-S3 board that plugs into the Loria's service connector, with a built-in
 
 🇳🇱 [Nederlandse versie](README.nl.md)
 
-**⬇ Download the firmware:** [`firmware/bin/`](firmware/bin/) or [Releases](../../releases) · [Getting started](#getting-started)
+**▶ [Live demo](https://zappel-non-ai.github.io/Loribus/demo/)** (simulated data, runs in your browser) · **⬇ Download the firmware:** [`firmware/bin/`](firmware/bin/) or [Releases](../../releases) · [Getting started](#getting-started)
 
 ![Overview](docs/images/overview-dark.png)
 
