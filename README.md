@@ -68,9 +68,7 @@ Loribus runs on a small custom board: ESP32-S3-WROOM-1-N16R8 (16 MB flash, 8 MB 
 
 ![Loribus V1.0 board](docs/images/pcb.jpg)
 
-![3D-printed case, closed and exploded](docs/images/case.png)
-
-![Board fitted in the case](docs/images/case-pcb.png)
+![3D-printed case: closed, and open with the board fitted](docs/images/case.png)
 
 Printing and assembly: [hardware/README.md → Printing the case](hardware/README.md#printing-the-case).
 
