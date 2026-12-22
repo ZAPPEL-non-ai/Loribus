@@ -49,6 +49,8 @@ Zie de [Engelse README](README.md#screenshots). Alle schermen zijn ook in het Ne
 
 Loribus draait op een kleine eigen print: ESP32-S3-WROOM-1-N16R8 (16 MB flash, 8 MB PSRAM), een RS485-transceiver, USB-C voor voeding en flashen, drie LED's en BOOT/RST-knoppen. Pinnen en bedrading: [hardware/README.md](hardware/README.md).
 
+![Loribus V1.0 print](docs/images/pcb.jpg)
+
 De Gerbers van de print en de STL-bestanden van de 3D-geprinte behuizing staan in [`hardware/`](hardware/); kant-en-klare zips hangen bij elke [release](../../releases).
 
 ### Aansluiten op de Loria

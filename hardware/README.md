@@ -2,6 +2,8 @@
 
 Board revision: **V1.0 (11-2026)**.
 
+![Loribus V1.0 board](../docs/images/pcb.jpg)
+
 Hardware license: [CERN-OHL-S-2.0](LICENSE).
 
 ## Files

@@ -60,6 +60,8 @@ An ESP32-S3 board that plugs into the Loria's service connector, with a built-in
 
 Loribus runs on a small custom board: ESP32-S3-WROOM-1-N16R8 (16 MB flash, 8 MB PSRAM), an RS485 transceiver, USB-C for power and flashing, three LEDs and BOOT/RST buttons. Pin-out and wiring: [hardware/README.md](hardware/README.md).
 
+![Loribus V1.0 board](docs/images/pcb.jpg)
+
 Gerbers for the PCB and STL files for the 3D-printed case are in [`hardware/`](hardware/); ready-made zips are attached to each [release](../../releases).
 
 ### Connecting to the Loria
