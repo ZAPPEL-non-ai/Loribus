@@ -49,7 +49,7 @@ Zie de [Engelse README](README.md#screenshots). Alle schermen zijn ook in het Ne
 
 Loribus draait op een kleine eigen print: ESP32-S3-WROOM-1-N16R8 (16 MB flash, 8 MB PSRAM), een RS485-transceiver, USB-C voor voeding en flashen, drie LED's en BOOT/RST-knoppen. Pinnen en bedrading: [hardware/README.md](hardware/README.md).
 
-De ontwerpbestanden van de print en de behuizing komen in [`hardware/`](hardware/).
+De Gerbers van de print en de STL-bestanden van de 3D-geprinte behuizing staan in [`hardware/`](hardware/); kant-en-klare zips hangen bij elke [release](../../releases).
 
 ### Aansluiten op de Loria
 
@@ -105,6 +105,6 @@ Zie [docs/mqtt.md](docs/mqtt.md) voor alle onderwerpen en opdrachten en [docs/ap
 ## Licentie
 
 - Firmware en webpagina: [MIT](LICENSE)
-- Hardware (print en behuizing, zodra gepubliceerd): CERN-OHL-S-2.0
+- Hardware (print en behuizing): [CERN-OHL-S-2.0](hardware/LICENSE)
 
 *Er wordt geen ondersteuning beloofd; issues en pull requests zijn welkom.*
