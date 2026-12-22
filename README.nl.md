@@ -53,6 +53,8 @@ Loribus draait op een kleine eigen print: ESP32-S3-WROOM-1-N16R8 (16 MB flash, 8
 
 ![Loribus V1.0 print](docs/images/pcb.jpg)
 
+![3D-geprinte behuizing, dicht en uit elkaar](docs/images/case.png)
+
 De Gerbers van de print en de STL-bestanden van de 3D-geprinte behuizing staan in [`hardware/`](hardware/); kant-en-klare zips hangen bij elke [release](../../releases).
 
 ### Aansluiten op de Loria

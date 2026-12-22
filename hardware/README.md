@@ -13,7 +13,7 @@ Hardware license: [CERN-OHL-S-2.0](LICENSE).
 | [`pcb/gerbers/`](pcb/gerbers/) | Gerbers and drill file (KiCad 10). 2 layers, 83 × 50 mm, 1.6 mm. Zip the folder and upload it to JLCPCB or another fab; the ready-made zip is attached to each [release](../../../releases). |
 | [`case/`](case/) | 3D-printable case: `Loribus_case_bottom_V24c.stl` (89 × 56 × 23 mm) and the snap-fit lid `Loribus_case_lid_V24c.stl` (86 × 53 × 14 mm). |
 
-![Case](../docs/images/case.png)
+![3D-printed case, closed and exploded](../docs/images/case.png)
 
 ### Printing the case
 
